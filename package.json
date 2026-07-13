@@ -1,0 +1,19 @@
+{
+  "name": "ai-hub-desktop",
+  "version": "1.0.0",
+  "description": "Unified desktop app for chatting with multiple AI providers (Claude, ChatGPT, Gemini, Grok, z.ai) with local multi-user accounts.",
+  "main": "main.js",
+  "scripts": {
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "server": "cd server && npm start",
+    "client": "cd client && npm run dev",
+    "dev": "concurrently \"npm run server\" \"npm run client\" \"wait-on http://localhost:5173 && electron .\"",
+    "build:client": "cd client && npm run build",
+    "start": "npm run build:client && electron ."
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^30.0.9",
+    "wait-on": "^7.2.0"
+  }
+}
